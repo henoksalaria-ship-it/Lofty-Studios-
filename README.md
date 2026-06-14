@@ -1,45 +1,81 @@
 # Lofty Studios Creative Operations Suite v1.0
 
-Production-ready creative agency operating system for social media teams, marketing agencies, creators, and brand managers.
+A production-ready creative agency operating system for social media teams, marketing agencies, creators and brand managers.
 
-## Debug status
+## Core modules
 
-The local production package was debugged before repository setup:
+- **Studio Overview** — revenue, production spend, net position, tax/VAT, unpaid bills, active team and date-frame dashboard.
+- **Finance Ledger** — income, expenses, transfers, categories and statement imports.
+- **Accounts & Cashflow** — cash/bank account tracking and safe CSV/statement import workflows.
+- **Bills & Retainers** — utilities, retainers, insurance and payment reminders.
+- **Brand Pipeline** — lead-to-campaign CRM with weighted revenue forecast.
+- **Campaign Studio** — campaign/project boards, planning stations, budgets, strategy briefs and milestones.
+- **Strategy Assistant** — ChatGPT/OpenAI planning support form with approval gate.
+- **Production Calendar** — local schedule plus Google Calendar sync for approved plans.
+- **Studio Settings** — owner-controlled team roles, integrations and business defaults.
 
-- `npm ci` passed
-- `npm run format` passed
-- `npx tsc --noEmit` passed
-- `npm run lint` passed with 0 errors and 7 non-blocking Fast Refresh warnings from shared UI exports
-- `npm run build` passed
+## Production integrations
 
-## Deployment checklist
+The app keeps Google sign-in removed for application access. Authentication is email/password only.
 
-1. Add the full source package to this repository.
-2. Configure environment variables from `.env.example`.
-3. Apply Supabase migrations in timestamp order.
-4. Run `npm ci`.
-5. Run `npm run build`.
-6. Deploy through Vercel, Netlify, Render, or another Node/Vite-compatible platform.
+Optional production integrations:
 
-## Required integrations
+- OpenAI / ChatGPT planning through server-side `OPENAI_API_KEY` or Owner/Admin integration setup.
+- Google Calendar OAuth connection from **Studio Settings → Integrations**.
+- Approved ChatGPT plans create campaign records, tasks, milestones, scheduled items and Google Calendar events when sync is enabled.
 
-- Supabase URL and publishable key
-- Supabase service role key for server-side operations
-- OpenAI API key for Strategy Assistant
-- Google Calendar OAuth credentials for calendar sync
+Bank, Telebirr and POS direct API integrations are intentionally not included. Financial tracking uses manual entry and local CSV/statement imports.
 
-## App modules
+## Quick start
 
-- Studio Overview
-- Finance Ledger
-- Accounts & Cashflow
-- Bills & Retainers
-- Brand Pipeline
-- Campaign Studio
-- Strategy Assistant with ChatGPT/OpenAI
-- Production Calendar with Google Calendar sync
-- Studio Settings with roles and integrations
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
 
-## Note
+## Production build
 
-This repository has been initialized and verified. The source package is prepared and debugged locally as `lofty-studios-creative-ops-v1.0-production-debugged.zip`.
+```bash
+npm run build
+```
+
+The production build was verified for this package.
+
+## Environment variables
+
+See `.env.example` and `docs/deployment.md`.
+
+Required:
+
+```text
+VITE_SUPABASE_URL
+VITE_SUPABASE_PUBLISHABLE_KEY
+SUPABASE_URL
+SUPABASE_PUBLISHABLE_KEY
+SUPABASE_SERVICE_ROLE_KEY
+```
+
+Optional/required for integrations:
+
+```text
+OPENAI_API_KEY
+OPENAI_MODEL
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+GOOGLE_REDIRECT_URI
+```
+
+## Database
+
+Apply all Supabase migrations in `supabase/migrations` in timestamp order before deploying.
+
+## Git deployment checklist
+
+1. Create a new GitHub repository.
+2. Push this source package.
+3. Add environment variables to your deployment platform.
+4. Apply Supabase migrations.
+5. Run `npm run build` in CI/deployment.
+6. Sign in as the first account to become Studio Owner.
+7. Connect OpenAI and Google Calendar in Studio Settings → Integrations.

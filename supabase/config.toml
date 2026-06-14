@@ -1,0 +1,4 @@
+project_id = "lofty-studios-creative-ops"
+
+# Production v1.0 has no external provider Edge Functions.
+# App features use Supabase Auth, Postgres, RLS, manual entries and file imports.

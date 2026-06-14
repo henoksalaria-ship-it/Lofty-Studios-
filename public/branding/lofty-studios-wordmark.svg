@@ -1,0 +1,8 @@
+<svg width="980" height="240" viewBox="0 0 980 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="240" rx="48" fill="#05070A"/>
+  <rect x="36" y="36" width="168" height="168" rx="36" stroke="#C9A45C" stroke-width="8"/>
+  <path d="M76 159V78h19v64h48v17H76Z" fill="#F8F6F1"/>
+  <path d="M118 78h52v17h-33v17h28v17h-28v30h-19V78Z" fill="#C9A45C"/>
+  <text x="248" y="112" fill="#F8F6F1" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="10">LOFTY STUDIOS</text>
+  <text x="250" y="156" fill="#C9A45C" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="8">CREATIVE OPERATIONS SUITE</text>
+</svg>

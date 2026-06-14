@@ -1,0 +1,31 @@
+name: Nesta production checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  app-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+      - name: Install application dependencies
+        run: npm install --no-audit --no-fund --loglevel=error
+      - name: Generate lint audit report
+        run: npm run lint -- --format json --output-file lint-report.json || true
+      - name: Upload lint audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: lofty-studios-lint-report
+          path: lint-report.json
+          retention-days: 7
+      - name: Summarize lint audit
+        run: node -e "const fs=require('fs');const report=JSON.parse(fs.readFileSync('lint-report.json','utf8'));const errors=report.reduce((sum,file)=>sum+file.errorCount,0);const warnings=report.reduce((sum,file)=>sum+file.warningCount,0);console.log('Lint audit errors:',errors);console.log('Lint audit warnings:',warnings)"
+      - name: Build Nesta application
+        run: npm run build
